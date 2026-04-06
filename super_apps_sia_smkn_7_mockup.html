@@ -1,0 +1,210 @@
+<!-- ========================= -->
+<!-- MODERN UI - SUPERAPPS (SAAS STYLE) -->
+<!-- ========================= -->
+
+<!-- FILE: assets/css/style.css -->
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f1f5f9;
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+  position: fixed;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #cbd5f5;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #1e293b;
+  color: white;
+}
+
+/* MAIN */
+.main {
+  margin-left: 260px;
+  padding: 25px;
+  flex: 1;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.search-box {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  width: 250px;
+}
+
+.profile {
+  background: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg,#6366f1,#ec4899);
+  color: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.stat {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* BUTTON */
+.btn {
+  background: #6366f1;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+<!-- ========================= -->
+<!-- FILE: pages/dashboard.html -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>SuperAPPS</h2>
+  <a href="#">Dashboard</a>
+  <a href="/pages/siswa/index.html">Siswa</a>
+  <a href="/pages/guru/index.html">Guru</a>
+  <a href="/pages/tatib/index.html">Tatib</a>
+</div>
+
+<div class="main">
+
+  <div class="navbar">
+    <input class="search-box" placeholder="Search...">
+    <div class="profile">Admin</div>
+  </div>
+
+  <div class="hero">
+    <h2>Selamat Datang di SuperAPPS</h2>
+    <p>Sistem Informasi Akademik SMKN 7 Samarinda</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Total Siswa</h3>
+      <div class="stat">1,250</div>
+    </div>
+    <div class="card">
+      <h3>Total Guru</h3>
+      <div class="stat">85</div>
+    </div>
+    <div class="card">
+      <h3>Pelanggaran</h3>
+      <div class="stat">32</div>
+    </div>
+    <div class="card">
+      <h3>Kehadiran</h3>
+      <div class="stat">95%</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Data Siswa Terbaru</h3>
+    <table>
+      <tr><th>Nama</th><th>Kelas</th><th>Status</th></tr>
+      <tr><td>Ahmad</td><td>XI RPL</td><td>Aktif</td></tr>
+      <tr><td>Siti</td><td>X TKJ</td><td>Aktif</td></tr>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>
+
+
+<!-- ========================= -->
+<!-- FILE: pages/login.html (MODERN) -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body style="justify-content:center;align-items:center;height:100vh;">
+
+<div class="card" style="width:300px;">
+  <h2>Login SuperAPPS</h2>
+  <input placeholder="Username" style="width:100%;padding:10px;margin:10px 0;">
+  <input type="password" placeholder="Password" style="width:100%;padding:10px;margin:10px 0;">
+  <button class="btn" style="width:100%;" onclick="location.href='dashboard.html'">Login</button>
+</div>
+
+</body>
+</html>
