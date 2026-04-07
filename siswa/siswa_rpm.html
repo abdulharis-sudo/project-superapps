@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAPPS | Ruang Praktik Murid (RPM)</title>
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #6366f1; --secondary: #ec4899; --accent: #8b5cf6; --bg-color: #f8fafc; --sidebar-bg: #0f172a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); display: flex; }
+        .sidebar { width: 280px; height: 100vh; background: var(--sidebar-bg); color: white; padding: 30px 20px; position: fixed; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 15px; padding: 12px 18px; text-decoration: none; color: #94a3b8; border-radius: 12px; transition: 0.3s; font-size: 14px; margin-bottom: 5px; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: rgba(99, 102, 241, 0.1); color: white; }
+        .sidebar-menu a.active { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+        .main-content { margin-left: 280px; flex: 1; padding: 30px; }
+        .data-card { background: white; padding: 30px; border-radius: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .inventory-table { width: 100%; border-collapse: collapse; }
+        .inventory-table th { text-align: left; padding: 15px; border-bottom: 2px solid #f1f5f9; color: #64748b; }
+        .inventory-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+        .status-in { color: #22c55e; font-weight: 600; }
+        .status-out { color: #ef4444; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="siswa_dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+            <li><a href="siswa_data_diri.html"><i class="fas fa-user"></i> <span>Data Diri</span></a></li>
+            <li><a href="siswa_raport.html"><i class="fas fa-file-invoice"></i> <span>Raport Akademik</span></a></li>
+            <li><a href="siswa_tatib.html"><i class="fas fa-gavel"></i> <span>Tata Tertib</span></a></li>
+            <li><a href="siswa_prestasi.html"><i class="fas fa-trophy"></i> <span>Prestasi</span></a></li>
+            <li><a href="siswa_ekskul.html"><i class="fas fa-running"></i> <span>Ekstra Kurikuler</span></a></li>
+            <li><a href="siswa_rpm.html" class="active"><i class="fas fa-tools"></i> <span>RPM</span></a></li>
+            <li><a href="siswa_pkl.html"><i class="fas fa-building"></i> <span>PKL</span></a></li>
+            <li><a href="siswa_login.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        <nav style="margin-bottom: 30px;"><h2>Ruang Praktik Murid (RPM) & Inventaris</h2></nav>
+        <section class="data-card">
+            <h3 style="margin-bottom: 20px;">Daftar Peminjaman Alat & Bahan Praktik</h3>
+            <table class="inventory-table">
+                <thead>
+                    <tr><th>ID Alat</th><th>Nama Barang</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>INV-RPL-001</td><td>MacBook Air M2 (Lab 1)</td><td>01/04/2026</td><td>01/04/2026</td><td><span class="status-in">Kembali</span></td></tr>
+                    <tr><td>INV-RPL-045</td><td>Arduino Uno Kit</td><td>04/04/2026</td><td>-</td><td><span class="status-out">Dipinjam</span></td></tr>
+                    <tr><td>INV-RPL-012</td><td>Wacom Pen Tablet</td><td>28/03/2026</td><td>28/03/2026</td><td><span class="status-in">Kembali</span></td></tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <button style="background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: 600;">+ Ajukan Peminjaman</button>
+                <button style="background: #f1f5f9; color: #1e293b; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: 600;">Lihat SOP Lab</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

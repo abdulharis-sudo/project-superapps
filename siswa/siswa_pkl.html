@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAPPS | Praktik Kerja Lapangan (PKL)</title>
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #6366f1; --secondary: #ec4899; --accent: #8b5cf6; --bg-color: #f8fafc; --sidebar-bg: #0f172a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); display: flex; }
+        .sidebar { width: 280px; height: 100vh; background: var(--sidebar-bg); color: white; padding: 30px 20px; position: fixed; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 15px; padding: 12px 18px; text-decoration: none; color: #94a3b8; border-radius: 12px; transition: 0.3s; font-size: 14px; margin-bottom: 5px; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: rgba(99, 102, 241, 0.1); color: white; }
+        .sidebar-menu a.active { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+        .main-content { margin-left: 280px; flex: 1; padding: 30px; }
+        .data-card { background: white; padding: 30px; border-radius: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .pkl-header { background: linear-gradient(135deg, #1e293b, #334155); color: white; padding: 40px; border-radius: 20px; margin-bottom: 30px; }
+        .info-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #f1f5f9; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="siswa_dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+            <li><a href="siswa_data_diri.html"><i class="fas fa-user"></i> <span>Data Diri</span></a></li>
+            <li><a href="siswa_raport.html"><i class="fas fa-file-invoice"></i> <span>Raport Akademik</span></a></li>
+            <li><a href="siswa_tatib.html"><i class="fas fa-gavel"></i> <span>Tata Tertib</span></a></li>
+            <li><a href="siswa_prestasi.html"><i class="fas fa-trophy"></i> <span>Prestasi</span></a></li>
+            <li><a href="siswa_ekskul.html"><i class="fas fa-running"></i> <span>Ekstra Kurikuler</span></a></li>
+            <li><a href="siswa_rpm.html"><i class="fas fa-tools"></i> <span>RPM</span></a></li>
+            <li><a href="siswa_pkl.html" class="active"><i class="fas fa-building"></i> <span>PKL</span></a></li>
+            <li><a href="siswa_login.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        <nav style="margin-bottom: 30px;"><h2>Praktik Kerja Lapangan (PKL)</h2></nav>
+        <section class="data-card">
+            <div class="pkl-header">
+                <span style="font-size: 12px; opacity: 0.8; text-transform: uppercase;">Status Penempatan</span>
+                <h1 style="margin-top: 10px;">PT. Indonesia Digital Solutions</h1>
+                <p style="opacity: 0.8; font-size: 14px;">Posisi: Junior Web Developer Intern</p>
+            </div>
+            
+            <h3 style="margin-bottom: 20px;">Informasi Detail PKL</h3>
+            <div class="info-row"><span>Periode Praktik</span><strong>01 Juli 2026 - 31 Desember 2026</strong></div>
+            <div class="info-row"><span>Pembimbing Industri</span><strong>Bp. Rian Hidayat (Senior Dev)</strong></div>
+            <div class="info-row"><span>Pembimbing Sekolah</span><strong>Ibu Sari Wijaya, S.T</strong></div>
+            <div class="info-row"><span>Alamat DU/DI</span><strong>Gedung Cyber LT. 4, Samarinda Central</strong></div>
+            <div class="info-row"><span>Nilai Sementara</span><strong style="color: #22c55e;">A (Sangat Baik)</strong></div>
+
+            <div style="margin-top: 30px;">
+                <button style="background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: 600;">Isi Jurnal Mingguan</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
