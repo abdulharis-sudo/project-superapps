@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAPPS | Inventaris Lab</title>
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0d9488;
+            --secondary: #f97316;
+            --accent: #14b8a6;
+            --bg-color: #f8fafc;
+            --sidebar-bg: #134e4a;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(at 0% 0%, hsla(173,16%,7%,1) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, hsla(180,39%,30%,1) 0, transparent 50%), 
+                              radial-gradient(at 100% 0%, hsla(25,49%,30%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            color: var(--text-main);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .sidebar-header i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .sidebar-header h2 {
+            font-size: 22px;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #94a3b8;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(13, 148, 136, 0.1);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 30px;
+            width: calc(100% - 280px);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px 25px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* TABLE SECTION */
+        .data-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        td {
+            padding: 15px;
+            font-size: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .edit-btn { color: var(--primary); }
+        .delete-btn { color: #ef4444; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+                padding: 30px 10px;
+            }
+            .sidebar-header h2, .sidebar-menu a span {
+                display: none;
+            }
+            .main-content {
+                margin-left: 80px;
+                width: calc(100% - 80px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-flask"></i>
+            <h2>SuperAPPS</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="laboran_dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+            <li><a href="laboran_inventaris.html" class="active"><i class="fas fa-boxes"></i> <span>Inventaris Lab</span></a></li>
+            <li><a href="#"><i class="fas fa-clipboard-list"></i> <span>Peminjaman Alat</span></a></li>
+            <li><a href="#"><i class="fas fa-tools"></i> <span>Maintenance</span></a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> <span>Pengaturan</span></a></li>
+            <li><a href="laboran_login.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="user-info" style="margin-left: auto;">
+                <span class="user-name">Staff Laboran</span>
+                <span class="user-role">Laboratorium</span>
+            </div>
+            <div class="avatar" style="margin-left: 15px;">LB</div>
+        </nav>
+
+        <!-- Data Table Section -->
+        <section class="data-card">
+            <div class="data-card-header">
+                <h3>Daftar Inventaris Laboratorium</h3>
+                <a href="#" class="add-btn"><i class="fas fa-plus"></i> Tambah Item</a>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode Item</th>
+                            <th>Nama Alat/Bahan</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Kondisi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>LAB-001</td>
+                            <td>Mikroskop Binokuler</td>
+                            <td>Alat Optik</td>
+                            <td>10</td>
+                            <td>Baik</td>
+                            <td class="action-btns">
+                                <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                                <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LAB-B05</td>
+                            <td>H2SO4 (Asam Sulfat)</td>
+                            <td>Bahan Kimia</td>
+                            <td>5 Liter</td>
+                            <td>-</td>
+                            <td class="action-btns">
+                                <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                                <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

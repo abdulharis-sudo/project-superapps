@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAPPS | Laporan Manajemen</title>
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #daa520;
+            --bg-color: #f8fafc;
+            --sidebar-bg: #1a1a1a;
+            --text-main: #1e293b;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            margin: 0;
+        }
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+        }
+        .sidebar-menu { list-style: none; padding: 0; }
+        .sidebar-menu a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 18px;
+        }
+        .sidebar-menu a.active { background: var(--primary); color: white; border-radius: 12px; }
+        .main-content { margin-left: 280px; padding: 30px; flex: 1; }
+        .header { margin-bottom: 30px; }
+        .report-list { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid #f1f5f9; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>SuperAPPS</h2>
+        <ul class="sidebar-menu">
+            <li><a href="manajemen_dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+            <li><a href="#" class="active"><i class="fas fa-file-alt"></i> <span>Laporan</span></a></li>
+            <li><a href="manajemen_login.html"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        <div class="header">
+            <h1>Laporan Strategis</h1>
+        </div>
+        <div class="report-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Laporan</th>
+                        <th>Periode</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Laporan Keuangan Sekolah</td>
+                        <td>Maret 2026</td>
+                        <td>Selesai</td>
+                        <td><button>Download</button></td>
+                    </tr>
+                    <tr>
+                        <td>Statistik Kelulusan</td>
+                        <td>Tahun 2025</td>
+                        <td>Selesai</td>
+                        <td><button>Download</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
